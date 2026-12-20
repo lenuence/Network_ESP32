@@ -1,0 +1,9 @@
+# Section 1
+
+- LED: on/off, GPIO readback and invalid-input checks passed on COM5.
+- Touch: 10 simulated cycles, held input, noise and hysteresis passed on ESP32.
+- GPIO 4 baseline: 750. Physical 10-touch check pending.
+- Dashboard: live LED control, two-tab sync, disconnect and 403 handling passed over a local USB test bridge; client rows used fixture data.
+- Wi-Fi integration and filmed touch-delay measurements pending.
+
+Upload hardware.py; call calibrate_touch() once with the wire untouched, then update_touch() about every 100 ms. Use get_led_state(), set_led(state) and get_touch_count() in the API. Serve www/ from the ESP32. Status polling: 500 ms; devices: 3 s.

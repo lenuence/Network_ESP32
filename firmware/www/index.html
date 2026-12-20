@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>ESP32 Controller</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>ESP32 Controller</h1>
+        <p id="connection-status" role="status">Preview: sample data; buttons change this page only.</p>
+
+        <section>
+            <h2>LED control</h2>
+            <p>Current state: <strong id="led-state" aria-live="polite">Unknown</strong></p>
+
+            <div class="buttons">
+                <button id="power-on" type="button">Power ON</button>
+                <button id="power-off" type="button">Power OFF</button>
+            </div>
+        </section>
+
+        <section>
+            <h2>Touch counter</h2>
+            <p id="touch-count">0</p>
+        </section>
+
+        <section>
+            <h2>Connected devices</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">MAC address</th>
+                            <th scope="col">IP address</th>
+                            <th scope="col">Access</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clients-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

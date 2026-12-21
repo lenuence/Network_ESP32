@@ -12,25 +12,26 @@
 <body>
     <main>
         <h1>ESP32 Controller</h1>
-        <p id="connection-status" role="status">Preview: sample data; buttons change this page only.</p>
+        <p id="connection-status" role="status">Connecting to ESP32...</p>
 
         <section>
             <h2>LED control</h2>
             <p>Current state: <strong id="led-state" aria-live="polite">Unknown</strong></p>
 
             <div class="buttons">
-                <button id="power-on" type="button">Power ON</button>
-                <button id="power-off" type="button">Power OFF</button>
+                <button id="power-on" type="button" disabled>Power ON</button>
+                <button id="power-off" type="button" disabled>Power OFF</button>
             </div>
         </section>
 
         <section>
             <h2>Touch counter</h2>
-            <p id="touch-count">0</p>
+            <p id="touch-count" aria-live="polite">--</p>
         </section>
 
         <section>
             <h2>Connected devices</h2>
+            <p id="clients-status" role="status">Loading devices...</p>
 
             <div class="table-container">
                 <table>

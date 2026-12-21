@@ -53,6 +53,16 @@ button:focus-visible {
     outline-offset: 3px;
 }
 
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+#connection-status[data-state="error"],
+#clients-status[data-state="error"] {
+    color: #a12622;
+}
+
 #power-on {
     background: #17653a;
     color: white;

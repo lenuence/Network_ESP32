@@ -3,6 +3,7 @@
 - WPA2 AP and automatic phone IP assignment passed using CN-TeamTEST.
 - Live device list shows the phone's MAC, IP and allowed status.
 - Registered MAC allowed; unknown, missing and invalid MACs denied.
+- Eyad verified live IP lookup: registered phone matched; unknown and missing IPs returned None.
 - Ten host-side checks passed using simulated stations: normalization, list loading, fail-closed behavior, IP lookup, ambiguity and inactive AP. Live multi-client and HTTP 403 integration tests pending.
 - Replace the temporary SSID when the team number is assigned.
 

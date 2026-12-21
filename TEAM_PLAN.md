@@ -21,7 +21,9 @@ Assign a name to each section before starting. Each member writes, tests, docume
 
 Touch testing is paused until a jumper wire is available. Dashboard development can use temporary sample data, which must be replaced with real data before final testing.
 
-## Section 2: Wi-Fi and access control 
+## Section 2: Wi-Fi and access control
+
+- Test: connect to project Wi‑Fi and note required permissions.
 - My scope: implement/verify Wi-Fi connection flow + access control rules.
 - Create the WPA2 access point named `CN-TeamNN`, replacing NN with the team number.
 - Verify that the ESP32 is reachable at `192.168.4.1` and that DHCP assigns client addresses.

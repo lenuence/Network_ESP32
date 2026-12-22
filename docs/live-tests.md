@@ -34,13 +34,13 @@ LED and count; laptop status matched the phones; and the client list matched.
 These are operator reports, not automated visual observations or filmed timing.
 
 The later automated client-list snapshot showed **three stations, two allowed**.
-Identify the third station and confirm both intended phones and the laptop are
-registered with stable MACs before marking the multi-device demo complete.
-Do not automatically register an unidentified device.
+The operator chose to leave the extra phone unregistered. It remains denied;
+no address was added automatically. The complete demo still needs two
+registered phones and the laptop present together.
 
 ## Still pending
 
-- Resolve the third station's allowed state and rehearse all devices together.
+- Rehearse two registered phones and the laptop together; leave the extra phone denied.
 - Demonstrate 403 and registration on an actual unregistered phone (TA rehearsal).
 - Unresolved-identity denial has host coverage, not a separate live identity test.
 - Ten near + ten far phone latency measurements, averages and comparison.

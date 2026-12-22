@@ -5,11 +5,11 @@ observations are in `docs/live-tests.md`. Record firmware commit, devices and
 observations for the remaining checks; do not infer results from code review.
 
 - [ ] Assigned `CN-TeamNN`, WPA2, DHCP: two phones and laptop together.
-- [ ] Dashboard/assets load from the ESP32 without internet.
-- [ ] ON/OFF changes the physical LED and appears on both phones.
+- [x] Dashboard/assets served by the ESP32; phone operation reported by operator.
+- [x] Physical LED and two-phone ON/OFF synchronization: operator reported pass.
 - [ ] Ten separate touches each add one; held touches do not repeat.
-- [ ] Each touch appears on both phones within 2 seconds.
-- [ ] Device table matches live MAC/IP and allowed flags.
+- [x] Two-phone touch updates within about 2 seconds: operator reported pass, not filmed.
+- [x] Client table/API checked; extra unregistered phone intentionally left denied.
 - [x] Registered laptop: three API endpoints return 200 and correct JSON.
 - [x] Invalid JSON and unknown LED state return 400.
 - [x] Unknown path and unsupported method return 404 for registered client.

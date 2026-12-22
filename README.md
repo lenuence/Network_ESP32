@@ -11,7 +11,7 @@ device monitoring and MAC-based access control.
 | Eyad (`eyadsamer1`) | Wi-Fi, device mapping and allow-list |
 | Ziad Sousa (`zizocantcode`) | TCP server, HTTP API and startup |
 
-Team number: **pending confirmation**. Replace `NN` before the demonstration.
+Configured team/network: **16 / CN-Team16**. Confirm this matches the assigned team number on CMS.
 
 ## Setup
 
@@ -26,7 +26,7 @@ MicroPython **1.29.0 or newer**, Thonny, two phones and a laptop with curl.
 2. Connect the board. Select MicroPython (ESP32) and its USB port in Thonny.
    Press Stop; check `import os; print(os.uname())` in the Shell.
 3. On the computer, copy `firmware/ap_config.example.json` to
-   `firmware/ap_config.json`. Replace `CN-TeamNN` with the assigned network name
+   `firmware/ap_config.json`. Use `CN-Team16` (or correct it if CMS assigns another number)
    and the placeholder password with 8-63 ASCII characters.
 4. Copy `firmware/allowed_macs.example.json` to `firmware/allowed_macs.json`.
    Enter the actual network-specific Wi-Fi MACs of both phones **and the laptop**:
@@ -143,7 +143,7 @@ mapping grants service access. Limitations:
   mapping and allow-list checks passed.
 - [Combined live checks](docs/live-tests.md): 20 laptop API/TCP checks and seven
   access-control/restoration checks passed on the ESP32. Phone timing remains
-  unmeasured; a three-station snapshot had only two allowed devices.
+  unmeasured. An extra unregistered station was observed and is intentionally left denied.
 
 Run the host regression suite from the repository root with Python 3:
 ```powershell
@@ -151,7 +151,8 @@ python -m unittest discover -s tests -v
 ```
 It simulates hardware/network data and sockets. It does not establish actual
 MicroPython compatibility, Wi-Fi performance or physical timing.
-The submission-preparation run passed all 14 tests, Python compilation and
+The submission-preparation run passed 14 firmware tests and three measurement-calculator
+tests, Python compilation and
 dashboard JavaScript syntax checks. GitHub Actions repeats these software checks.
 
 **Final performance numbers remain pending, not zero.**
@@ -168,8 +169,8 @@ means/comparisons here and in the final report after measurement.
 
 ## Before submission
 
-Complete [live tests and administration](docs/demo-checklist.md), set the team
-number, collect the performance datasets and finalize the
+Complete [live tests and administration](docs/demo-checklist.md), collect the
+performance datasets and finalize the
 [draft report](docs/design-report.md). Export its final version as PDF after
 inserting actual results. Confirm the team form and TA appointment on CMS.
 The current [PDF draft](docs/design-report-DRAFT.pdf) explicitly marks pending
@@ -177,3 +178,10 @@ results. Regenerate it with `python tools/export_report.py` after installing
 `reportlab`; update its draft label/output filename only when results are final.
 All three members must understand the complete design and their own commits.
 Contributions should be real; equal commit counts alone do not prove equal work.
+
+## Submission package
+
+See [submission status](docs/submission-status.md) for the exact completed and
+missing items. Build the public source archive from a committed revision with
+`python tools/package_submission.py`. Private Wi-Fi settings and registrations
+are omitted; keep the two real JSON files on the board and in your local backup.

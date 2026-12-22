@@ -155,7 +155,11 @@ The submission-preparation run passed 14 firmware tests and three measurement-ca
 tests, Python compilation and
 dashboard JavaScript syntax checks. GitHub Actions repeats these software checks.
 
-**Final performance numbers remain pending, not zero.**
+Phone latency is recorded in [the results note](docs/latency-results.md):
+**105.95 ms** at 1 metre and **109.05 ms** at the room end (10 replies each),
+a difference of **3.10 ms / 2.93%**. The CSV was transcribed from the operator's
+photo. **Filmed touch-delay numbers remain pending, not zero.** The draft PDF
+and packaged report will be updated when both metrics are available.
 
 | Metric | Measurement | Report |
 | --- | --- | --- |

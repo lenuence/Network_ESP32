@@ -1,0 +1,9 @@
+{
+  "near_samples": 10,
+  "far_samples": 10,
+  "near_mean_ms": 105.95,
+  "far_mean_ms": 109.05,
+  "far_minus_near_ms": 3.0999999999999943,
+  "far_minus_near_percent": 2.9259084473808348,
+  "failed_attempts": 0
+}

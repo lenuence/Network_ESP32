@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32 · Status timing</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 18px;max-width:620px;background:#f1f5f7;color:#142d40;font:16px/1.45 system-ui,sans-serif}
+h1{font-size:28px;line-height:1.15;margin:6px 0 16px}small{color:#14665b;font-weight:700;letter-spacing:1.2px}
+section{padding:18px;background:white;border-radius:12px;margin:16px 0}
+button,a{font:inherit;font-weight:650;color:#075b54}button{width:100%;border:0;border-radius:8px;padding:13px;margin:5px 0;background:#09675f;color:white}button:disabled{opacity:.48}
+output{display:block;font-weight:600;margin:12px 0}pre{overflow:auto;font:14px/1.6 monospace}#summary{white-space:pre-line}
+</style>
+<small>ESP32 / SECTION 3</small>
+<h1>Status request latency</h1>
+Use the same phone at both positions. Stay still, keep this page visible and leave other network traffic unchanged. Each run collects 10 valid replies.
+<section>
+<button id="near">1 · Start at 1 metre</button>
+<button id="far">2 · Start at room end</button>
+<output id="progress" aria-live="polite">Ready to measure GET /api/status</output>
+<div id="summary"></div>
+</section>
+<section>
+<strong>Raw attempts</strong>
+<pre id="raw">No samples yet</pre>
+<button id="save" disabled>Save CSV</button>
+<p>Save before closing or reloading this page. A failed request stays in the CSV. Tap the same position again to finish an interrupted run.</p>
+<a href="/">Return to dashboard</a>
+</section>
+<script>
+const el = id => document.getElementById(id);
+const groups = {near: [], far: []};
+const rows = [];
+const mean = a => a.reduce((x,y) => x+y, 0) / a.length;
+let busy = false;
+
+function render() {
+  const lines = [];
+  for (const key of ["near","far"]) {
+    const a = groups[key];
+    el(key).disabled = busy || a.length >= 10;
+    lines.push((key === "near" ? "1 m" : "Room end") + " · " + a.length +
+      "/10" + (a.length ? " · mean " + mean(a).toFixed(2) + " ms" : ""));
+  }
+  if (groups.near.length === 10 && groups.far.length === 10) {
+    const n = mean(groups.near), d = mean(groups.far) - n;
+    lines.push("Room end minus 1 m: " + d.toFixed(2) + " ms" +
+      (n ? " (" + (100*d/n).toFixed(1) + "%)" : ""));
+  }
+  el("summary").textContent = lines.join("\n");
+  el("raw").textContent = rows.map(r => r.slice(0,4).join("  ")).join("\n") || "No samples yet";
+  el("save").disabled = busy || !rows.length;
+}
+
+async function run(key) {
+  if (busy || groups[key].length >= 10) return;
+  busy = true;
+  render();
+  while (groups[key].length < 10) {
+    el("progress").textContent = "Measuring " + key + " · " + (groups[key].length+1) + " of 10";
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3000);
+    const stamp = new Date().toISOString();
+    let result = "network_error", ms = "";
+    const t0 = performance.now();
+    try {
+      const response = await fetch("/api/status", {cache:"no-store", signal:controller.signal});
+      const text = await response.text();
+      const elapsed = performance.now() - t0;
+      ms = elapsed.toFixed(3);
+      if (response.status !== 200) result = "HTTP_" + response.status;
+      else {
+        result = "invalid_status";
+        const s = JSON.parse(text);
+        if (["on","off"].includes(s.led) && Number.isInteger(s.touches) && s.touches >= 0) {
+          groups[key].push(Number(ms));
+          result = "ok";
+        }
+      }
+    } catch (e) {
+      if (e.name === "AbortError") result = "timeout";
+    } finally { clearTimeout(timer); }
+    rows.push([key, rows.length+1, ms, result, stamp]);
+    render();
+    if (result !== "ok") {
+      el("progress").textContent = "Stopped: " + result + ". Check access and Wi-Fi, then resume.";
+      break;
+    }
+    if (groups[key].length === 10) el("progress").textContent = "Run complete. Save your results.";
+    else await new Promise(resolve => setTimeout(resolve, 500));
+  }
+  busy = false;
+  render();
+}
+el("near").onclick = () => run("near");
+el("far").onclick = () => run("far");
+el("save").onclick = () => {
+  const csv = "position,attempt,latency_ms,result,start_utc\r\n" +
+    rows.map(r => r.join(",")).join("\r\n") + "\r\n";
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+  a.download = "status-latency.csv";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+};
+render();
+</script>
+</html>
+

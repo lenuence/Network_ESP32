@@ -1,12 +1,12 @@
 # ESP32 Controller: Team Work Plan
 
-Assign a name to each section before starting. Each member writes, tests, documents, and commits their own work. All three members participate in integration and understand the complete system for the oral defense.
+Each member writes, tests, documents, and commits their own work. All three members participate in integration and understand the complete system for the oral defense.
 
 | Member | Section | Main files |
 | --- | --- | --- |
-| 1: name to be assigned | Hardware and dashboard | `firmware/hardware.py`, `firmware/www/index.html`, `firmware/www/style.css`, `firmware/www/app.js` |
-| 2: name to be assigned | Wi-Fi and access control | `firmware/wifi_ap.py`, `firmware/access_control.py` |
-| 3: name to be assigned | TCP server and HTTP API | `firmware/http_server.py`, `firmware/routes.py`, `firmware/main.py` |
+| 1: Omar | Hardware and dashboard | `firmware/hardware.py`, `firmware/www/index.html`, `firmware/www/style.css`, `firmware/www/app.js` |
+| 2: Eyad | Wi-Fi and access control | `firmware/wifi_ap.py`, `firmware/access_control.py` |
+| 3: Ziad Sousa | TCP server and HTTP API | `firmware/http_server.py`, `firmware/routes.py`, `firmware/main.py` |
 
 ## Section 1: Hardware and dashboard
 
@@ -19,7 +19,7 @@ Assign a name to each section before starting. Each member writes, tests, docume
 - Measure touch-to-display delay at least ten times, report the average, and compare it with the polling interval.
 - Document hardware connections, calibration, dashboard behavior, and test results.
 
-Touch testing is paused until a jumper wire is available. Dashboard development can use temporary sample data, which must be replaced with real data before final testing.
+A GPIO 4 wire is available and physical touch accuracy passed. Final phone timing and combined Wi-Fi integration remain pending; see docs/demo-checklist.md.
 
 ## Section 2: Wi-Fi and access control 
 - My scope: implement/verify Wi-Fi connection flow plus access control rules. 

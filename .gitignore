@@ -1,3 +1,4 @@
 firmware/allowed_macs.json
+firmware/ap_config.json
 __pycache__/
 *.py[cod]

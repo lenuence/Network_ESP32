@@ -1,0 +1,56 @@
+# Live verification
+
+All checks below are **pending for the combined firmware**. Record date,
+firmware commit, devices, observations and pass/fail after testing. Attach
+console output or actual measurements, not inferred results from code review.
+
+- [ ] Assigned `CN-TeamNN`, WPA2, DHCP: two phones and laptop together.
+- [ ] Dashboard/assets load from the ESP32 without internet.
+- [ ] ON/OFF changes the physical LED and appears on both phones.
+- [ ] Ten separate touches each add one; held touches do not repeat.
+- [ ] Each touch appears on both phones within 2 seconds.
+- [ ] Device table matches live MAC/IP and allowed flags.
+- [ ] Registered laptop: three API endpoints return 200 and correct JSON.
+- [ ] Invalid JSON and unknown LED state return 400.
+- [ ] Unknown path and unsupported method return 404 for registered client.
+- [ ] Unregistered phone: page, assets and API return 403; page shows its MAC.
+- [ ] Unknown/unresolved identity denied.
+- [ ] Register a new phone using README steps and verify access.
+- [ ] Disconnect mid-request; other clients and touch sampling continue.
+- [ ] Power-cycle: automatic startup, untouched calibration and count reset.
+- [ ] Reconnect devices with fixed MAC settings; registration still works.
+- [ ] Logs include ALLOW/DENY, IP, MAC, path and status.
+- [ ] Save 10 near + 10 far phone latency samples and means/comparison.
+- [ ] Save 10 filmed phone touch delays and mean/polling comparison.
+
+## Laptop API checks
+
+Register the laptop first. Run these in PowerShell. Body files avoid shell
+quote differences. Expected statuses: 200, 200, 200, 200, 400, 400, 404, 404.
+
+```powershell
+curl.exe -i http://192.168.4.1/api/status
+curl.exe -i http://192.168.4.1/api/clients
+Set-Content -LiteralPath "$env:TEMP/esp32-led-on.json" -Value '{"state":"on"}' -Encoding ascii
+Set-Content -LiteralPath "$env:TEMP/esp32-led-off.json" -Value '{"state":"off"}' -Encoding ascii
+Set-Content -LiteralPath "$env:TEMP/esp32-led-bad.json" -Value '{"state":"invalid"}' -Encoding ascii
+curl.exe -i -H "Content-Type: application/json" --data-binary "@$env:TEMP/esp32-led-on.json" http://192.168.4.1/api/led
+curl.exe -i -H "Content-Type: application/json" --data-binary "@$env:TEMP/esp32-led-off.json" http://192.168.4.1/api/led
+curl.exe -i -H "Content-Type: application/json" --data-binary "@$env:TEMP/esp32-led-bad.json" http://192.168.4.1/api/led
+curl.exe -i -H "Content-Type: application/json" --data-binary hello http://192.168.4.1/api/led
+curl.exe -i http://192.168.4.1/nothing-here
+curl.exe -i -X DELETE http://192.168.4.1/api/status
+```
+
+Repeat page/API access on an unregistered device; expect 403.
+Using `nc 192.168.4.1 80`, type `GET /`, then Ctrl+C before finishing headers.
+Verify a different client's dashboard still responds afterwards.
+
+## Submission administration
+
+- [ ] Team form submitted; complete names/team number confirmed.
+- [ ] TA appointment booked via CMS; all three attend.
+- [ ] README and final PDF contain measured results and comparisons.
+- [ ] TA has repository URL; final code on `main`.
+- [ ] Board, USB cable, wire, two phones and curl laptop ready beforehand.
+- [ ] All three can explain the full request flow and their own implementation.

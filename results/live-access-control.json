@@ -1,0 +1,51 @@
+{
+  "run_utc": "2026-12-22T19:40:02.568796+00:00",
+  "checks": [
+    {
+      "test": "unregistered GET /",
+      "result": "pass",
+      "status": 403,
+      "own_mac_shown": true
+    },
+    {
+      "test": "unregistered GET /app.js",
+      "result": "pass",
+      "status": 403,
+      "own_mac_shown": true
+    },
+    {
+      "test": "unregistered GET /api/status",
+      "result": "pass",
+      "status": 403,
+      "own_mac_shown": true
+    },
+    {
+      "test": "unregistered GET /api/clients",
+      "result": "pass",
+      "status": 403,
+      "own_mac_shown": true
+    },
+    {
+      "test": "unregistered POST /api/led",
+      "result": "pass",
+      "status": 403,
+      "own_mac_shown": true
+    },
+    {
+      "test": "unregistered GET /nothing-here",
+      "result": "pass",
+      "status": 403,
+      "own_mac_shown": true
+    },
+    {
+      "test": "registered access restored",
+      "result": "pass",
+      "status": 200
+    }
+  ],
+  "serial_log_summary": {
+    "valid_request_log_lines": 43,
+    "allow_observed": true
+  },
+  "registration_restored": true
+}

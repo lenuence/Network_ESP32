@@ -39,7 +39,9 @@ def export():
         elif text.startswith("## "):
             style, text = "Heading2", text[3:]
         text = escape(text).replace("**", "").replace("`", "")
-        story.extend([Paragraph(text, styles[style]), Spacer(1, 3 * mm)])
+        story.append(Paragraph(text, styles[style]))
+        if style == "BodyText":
+            story.append(Spacer(1, 3 * mm))
 
     def footer(canvas, doc):
         canvas.saveState()

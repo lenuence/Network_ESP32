@@ -1,8 +1,8 @@
 # Live verification
 
-All checks below are **pending for the combined firmware**. Record date,
-firmware commit, devices, observations and pass/fail after testing. Attach
-console output or actual measurements, not inferred results from code review.
+Completed laptop checks are marked below; details and operator-reported phone
+observations are in `docs/live-tests.md`. Record firmware commit, devices and
+observations for the remaining checks; do not infer results from code review.
 
 - [ ] Assigned `CN-TeamNN`, WPA2, DHCP: two phones and laptop together.
 - [ ] Dashboard/assets load from the ESP32 without internet.
@@ -10,13 +10,14 @@ console output or actual measurements, not inferred results from code review.
 - [ ] Ten separate touches each add one; held touches do not repeat.
 - [ ] Each touch appears on both phones within 2 seconds.
 - [ ] Device table matches live MAC/IP and allowed flags.
-- [ ] Registered laptop: three API endpoints return 200 and correct JSON.
-- [ ] Invalid JSON and unknown LED state return 400.
-- [ ] Unknown path and unsupported method return 404 for registered client.
+- [x] Registered laptop: three API endpoints return 200 and correct JSON.
+- [x] Invalid JSON and unknown LED state return 400.
+- [x] Unknown path and unsupported method return 404 for registered client.
 - [ ] Unregistered phone: page, assets and API return 403; page shows its MAC.
 - [ ] Unknown/unresolved identity denied.
 - [ ] Register a new phone using README steps and verify access.
-- [ ] Disconnect mid-request; other clients and touch sampling continue.
+- [x] Disconnect mid-request: server continues handling laptop requests.
+- [ ] Observe touch sampling and both phones during a client disconnection.
 - [ ] Power-cycle: automatic startup, untouched calibration and count reset.
 - [ ] Reconnect devices with fixed MAC settings; registration still works.
 - [ ] Logs include ALLOW/DENY, IP, MAC, path and status.

@@ -36,7 +36,10 @@ missing/invalid registration data denies service access.
 - Single-phone WPA2/DHCP, live station mapping and allow-list checks passed.
 - Host regressions simulate devices/sockets; they are not final ESP32 evidence.
   See `tests/test_firmware.py`.
-- Combined multi-client, authorization, disconnection and startup tests: pending.
+- Combined live laptop checks: 20 API/TCP and seven access/restoration checks
+  passed; partial requests, timeout, disconnection and concurrency were covered.
+  See `docs/live-tests.md` for limits and operator-reported phone observations.
+  Three stations were seen, only two allowed; resolve this before the demo.
 
 ## Performance results - pending
 

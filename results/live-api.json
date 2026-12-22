@@ -1,0 +1,126 @@
+{
+  "run_utc": "2026-12-22T19:38:49.360865+00:00",
+  "scope": "Actual ESP32 HTTP/TCP from one laptop; not phone performance or physical observation",
+  "checks": [
+    {
+      "test": "status_json",
+      "result": "pass",
+      "detail": {
+        "led": "off",
+        "touches": 0
+      }
+    },
+    {
+      "test": "client_list",
+      "result": "pass",
+      "detail": {
+        "connected": 3,
+        "allowed": 2
+      }
+    },
+    {
+      "test": "led_on",
+      "result": "pass",
+      "detail": "API state confirmed; physical LED not observed by this script"
+    },
+    {
+      "test": "led_off",
+      "result": "pass",
+      "detail": "API state confirmed; physical LED not observed by this script"
+    },
+    {
+      "test": "asset /",
+      "result": "pass",
+      "detail": {
+        "bytes": 1594
+      }
+    },
+    {
+      "test": "asset /style.css",
+      "result": "pass",
+      "detail": {
+        "bytes": 1419
+      }
+    },
+    {
+      "test": "asset /app.js",
+      "result": "pass",
+      "detail": {
+        "bytes": 5687
+      }
+    },
+    {
+      "test": "asset /latency.html",
+      "result": "pass",
+      "detail": {
+        "bytes": 4677
+      }
+    },
+    {
+      "test": "non_json",
+      "result": "pass",
+      "detail": "HTTP 400"
+    },
+    {
+      "test": "invalid_state",
+      "result": "pass",
+      "detail": "HTTP 400"
+    },
+    {
+      "test": "missing_state",
+      "result": "pass",
+      "detail": "HTTP 400"
+    },
+    {
+      "test": "null_body",
+      "result": "pass",
+      "detail": "HTTP 400"
+    },
+    {
+      "test": "unknown_path",
+      "result": "pass",
+      "detail": "HTTP 404"
+    },
+    {
+      "test": "unsupported_method",
+      "result": "pass",
+      "detail": "HTTP 404"
+    },
+    {
+      "test": "fragmented_request",
+      "result": "pass",
+      "detail": "fragmented headers/body accepted"
+    },
+    {
+      "test": "bad_framing",
+      "result": "pass",
+      "detail": "duplicate length, oversized body and chunked framing rejected"
+    },
+    {
+      "test": "disconnect_recovery",
+      "result": "pass",
+      "detail": {
+        "led": "off",
+        "touches": 0
+      }
+    },
+    {
+      "test": "stalled_client_timeout",
+      "result": "pass",
+      "detail": {
+        "led": "off",
+        "touches": 0
+      }
+    },
+    {
+      "test": "concurrent_laptop_connections",
+      "result": "pass",
+      "detail": "15 status replies across three laptop worker connections"
+    },
+    {
+      "test": "restore_led_state",
+      "result": "pass",
+      "detail": "API state confirmed; physical LED not observed by this script"
+    }
+  ]
+}

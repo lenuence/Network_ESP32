@@ -141,6 +141,9 @@ mapping grants service access. Limitations:
   and fixture device rows, not final Wi-Fi integration.
 - [Network notes](docs/network-access.md): single-phone WPA2/DHCP, station
   mapping and allow-list checks passed.
+- [Combined live checks](docs/live-tests.md): 20 laptop API/TCP checks and seven
+  access-control/restoration checks passed on the ESP32. Phone timing remains
+  unmeasured; a three-station snapshot had only two allowed devices.
 
 Run the host regression suite from the repository root with Python 3:
 ```powershell

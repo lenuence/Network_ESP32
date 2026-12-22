@@ -38,23 +38,32 @@ def summarize_latency(rows):
 def summarize_touch(rows):
     delays = []
     trials = set()
+    time_bases = set()
     for row in rows:
         trial = int(row["trial"])
         if trial < 1 or trial in trials:
             raise ValueError("Touch trial numbers must be positive and unique")
         trials.add(trial)
-        fps = finite(row["fps"], positive=True)
         start, end = int(row["touch_frame"]), int(row["display_frame"])
         if start < 0 or end < start or not row["video_reference"].strip():
             raise ValueError("Need ordered non-negative frames and a video reference")
-        delays.append((end - start) * 1000 / fps)
+        if row.get("touch_time_s") or row.get("display_time_s"):
+            contact, display = finite(row["touch_time_s"]), finite(row["display_time_s"])
+            if display < contact:
+                raise ValueError("Display time must not precede contact time")
+            delays.append((display - contact) * 1000)
+            time_bases.add("video presentation timestamps")
+        else:
+            fps = finite(row["fps"], positive=True)
+            delays.append((end - start) * 1000 / fps)
+            time_bases.add("constant frame rate")
     if len(delays) < 10:
         raise ValueError("Need at least 10 filmed phone touch delays")
     average = mean(delays)
     return {"samples": len(delays), "mean_ms": average,
             "minimum_ms": min(delays), "maximum_ms": max(delays),
             "polling_interval_ms": 500, "mean_minus_polling_interval_ms": average - 500,
-            "sample_delay_ms": delays}
+            "sample_delay_ms": delays, "time_bases": sorted(time_bases)}
 
 
 def read(name):
@@ -76,7 +85,7 @@ def main():
             "- Phone latency at 1 m: %.2f ms mean (%d samples).\n"
             "- Phone latency at room end: %.2f ms mean (%d samples).\n"
             "- Room end minus near: %.2f ms (%s); %d failed attempts retained.\n"
-            "- Filmed touch delay: %.2f ms mean (%d samples).\n"
+            "- Filmed visual touch-delay estimate: %.2f ms mean (%d samples).\n"
             "- Touch mean minus 500 ms polling: %.2f ms. Sampling, request time,\n"
             "  poll phase and video-frame uncertainty also contribute.\n") % (
                 latency["near_mean_ms"], latency["near_samples"],

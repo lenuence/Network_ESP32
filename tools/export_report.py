@@ -1,4 +1,4 @@
-"""Export the draft Markdown report. Requires reportlab; no board connection."""
+"""Export the Markdown design and results report. Requires reportlab; no board connection."""
 from html import escape
 from pathlib import Path
 from reportlab.lib import colors
@@ -9,7 +9,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "docs/design-report.md"
-TARGET = ROOT / "docs/design-report-DRAFT.pdf"
+TARGET = ROOT / "docs/design-report.pdf"
 
 
 def export():
@@ -47,13 +47,13 @@ def export():
         canvas.saveState()
         canvas.setFont("Helvetica", 8)
         canvas.setFillColor(colors.HexColor("#555555"))
-        canvas.drawString(20 * mm, 13 * mm, "DRAFT - live tests and performance results pending")
+        canvas.drawString(20 * mm, 13 * mm, "Team 16 - design and verification report")
         canvas.drawRightString(A4[0] - 20 * mm, 13 * mm, str(doc.page))
         canvas.restoreState()
 
     SimpleDocTemplate(str(TARGET), pagesize=A4, rightMargin=20 * mm,
                       leftMargin=20 * mm, topMargin=18 * mm,
-                      bottomMargin=23 * mm, title="ESP32 design report - DRAFT").build(
+                      bottomMargin=23 * mm, title="ESP32 design and results report").build(
                           story, onFirstPage=footer, onLaterPages=footer)
     print(TARGET)
 

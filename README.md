@@ -142,8 +142,7 @@ mapping grants service access. Limitations:
 - [Network notes](docs/network-access.md): single-phone WPA2/DHCP, station
   mapping and allow-list checks passed.
 - [Combined live checks](docs/live-tests.md): 20 laptop API/TCP checks and seven
-  access-control/restoration checks passed on the ESP32. Phone timing remains
-  unmeasured. An extra unregistered station was observed and is intentionally left denied.
+  access-control/restoration checks passed on the ESP32. Phone measurements are now recorded below. An extra unregistered station is intentionally left denied.
 
 Run the host regression suite from the repository root with Python 3:
 ```powershell
@@ -151,15 +150,18 @@ python -m unittest discover -s tests -v
 ```
 It simulates hardware/network data and sockets. It does not establish actual
 MicroPython compatibility, Wi-Fi performance or physical timing.
-The submission-preparation run passed 14 firmware tests and three measurement-calculator
+The submission-preparation run passed 14 firmware tests and four measurement-calculator
 tests, Python compilation and
 dashboard JavaScript syntax checks. GitHub Actions repeats these software checks.
 
 Phone latency is recorded in [the results note](docs/latency-results.md):
 **105.95 ms** at 1 metre and **109.05 ms** at the room end (10 replies each),
 a difference of **3.10 ms / 2.93%**. The CSV was transcribed from the operator's
-photo. **Filmed touch-delay numbers remain pending, not zero.** The draft PDF
-and packaged report will be updated when both metrics are available.
+photo. Ten filmed direct-GPIO-4 contact estimates averaged **528.83 ms**
+(about **529 ms**, range **348-918 ms**), approximately **29 ms above** the
+500 ms polling interval. The thumb partly obscures contact, so allow roughly
+0.1 s selection sensitivity. See [touch measurement method and frames](docs/touch-delay-results.md)
+and [both metric summaries](docs/performance-results.md).
 
 | Metric | Measurement | Report |
 | --- | --- | --- |
@@ -168,18 +170,17 @@ and packaged report will be updated when both metrics are available.
 
 Save actual latency output as `results/status-latency.csv`. Fill the header-only
 `results/touch-delay.template.csv` with measured frame numbers and save as
-`results/touch-delay.csv`. Accuracy data is not touch-delay data. Add actual
-means/comparisons here and in the final report after measurement.
+`results/touch-delay.csv`. Accuracy data is not touch-delay data. Both measured datasets and comparisons
+are now recorded; `python tools/summarize_results.py` recalculates the summaries.
 
 ## Before submission
 
-Complete [live tests and administration](docs/demo-checklist.md), collect the
-performance datasets and finalize the
-[draft report](docs/design-report.md). Export its final version as PDF after
-inserting actual results. Confirm the team form and TA appointment on CMS.
-The current [PDF draft](docs/design-report-DRAFT.pdf) explicitly marks pending
-results. Regenerate it with `python tools/export_report.py` after installing
-`reportlab`; update its draft label/output filename only when results are final.
+Complete the remaining [rehearsal and administration checks](docs/demo-checklist.md).
+Both performance datasets and comparisons are included in the
+[design/results report](docs/design-report.md) and [PDF](docs/design-report.pdf).
+The touch results use visible direct pin contact and video timestamps, with
+uncertainty explicitly stated. Confirm the team form and TA appointment on CMS.
+Regenerate the PDF with `python tools/export_report.py` after installing `reportlab`.
 All three members must understand the complete design and their own commits.
 Contributions should be real; equal commit counts alone do not prove equal work.
 

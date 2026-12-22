@@ -1,0 +1,11 @@
+trial,fps,touch_frame,display_frame,delay_ms,video_reference,touch_time_s,display_time_s,counter_before,counter_after,contact_method
+1,,47,75,918.333334,touch-delay-source.mp4,1.583333333,2.501666667,20,21,manual visual GPIO4 header contact estimate; operator confirmed pin
+2,,135,148,411.666667,touch-delay-source.mp4,4.528333333,4.940000000,21,22,manual visual GPIO4 header contact estimate; operator confirmed pin
+3,,210,221,348.333333,touch-delay-source.mp4,7.030000000,7.378333333,22,23,manual visual GPIO4 header contact estimate; operator confirmed pin
+4,,281,292,380.000000,touch-delay-source.mp4,9.373333333,9.753333333,23,24,manual visual GPIO4 header contact estimate; operator confirmed pin
+5,,354,371,570.000000,touch-delay-source.mp4,11.811666667,12.381666667,24,25,manual visual GPIO4 header contact estimate; operator confirmed pin
+6,,427,445,601.666667,touch-delay-source.mp4,14.250000000,14.851666667,25,26,manual visual GPIO4 header contact estimate; operator confirmed pin
+7,,505,518,443.333333,touch-delay-source.mp4,16.846666667,17.290000000,26,27,manual visual GPIO4 header contact estimate; operator confirmed pin
+8,,575,592,570.000000,touch-delay-source.mp4,19.190000000,19.760000000,27,28,manual visual GPIO4 header contact estimate; operator confirmed pin
+9,,645,664,633.333334,touch-delay-source.mp4,21.533333333,22.166666667,28,29,manual visual GPIO4 header contact estimate; operator confirmed pin
+10,,712,724,411.666667,touch-delay-source.mp4,23.750000000,24.161666667,29,30,manual visual GPIO4 header contact estimate; operator confirmed pin

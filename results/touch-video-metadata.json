@@ -1,0 +1,19 @@
+{
+  "original_filename": "WhatsApp Video 2026-12-22 at 9.12.43 PM.mp4",
+  "sha256": "7b43acec411f9f6aa31e5573c8aafc936d666aea13e8d25cf5bbe8a67f4306c5",
+  "frames": 948,
+  "container_duration_s": 31.603333,
+  "stream_average_fps": 29.99683577681679,
+  "time_base": "1/600",
+  "coded_width": 1024,
+  "coded_height": 576,
+  "display_rotation_degrees": -90,
+  "pts_interval_ticks": {
+    "38": 50,
+    "19": 897
+  },
+  "frame_indexing": "zero-based decoded order",
+  "contact_identity": "operator confirmed direct GPIO4 pin touch",
+  "method": "visual contact estimate and first visible new counter, using actual frame PTS; not assumed 60 fps",
+  "uncertainty": "Contact partly obscured by thumb; approximately +/- 3 selected frames (~0.1 s) sensitivity, not a calibrated confidence interval."
+}

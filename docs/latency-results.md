@@ -14,5 +14,5 @@ provided. The page measures GET /api/status through receipt of its response body
 - All 20 displayed attempts were marked `ok`.
 
 Calculation: `tools/summarize_results.py` latency function; machine-readable
-summary: `results/status-latency-summary.json`. Filmed touch-delay data is still
-missing. Incorporate both metrics into the final report once touch timing exists.
+summary: `results/status-latency-summary.json`. Filmed touch-delay estimates are now recorded in docs/touch-delay-results.md;
+both metrics are included in the design/results report.

@@ -32,3 +32,18 @@ class MeasurementTests(unittest.TestCase):
             summarize_touch(rows + [rows[0]])
         with self.assertRaises(ValueError):
             summarize_touch(rows[:9])
+
+    def test_variable_frame_rate_uses_timestamps(self):
+        rows = [{"trial": str(i + 1), "fps": "", "touch_frame": "10",
+                 "display_frame": "20", "touch_time_s": "1.000",
+                 "display_time_s": "1.650", "video_reference": "synthetic-only"}
+                for i in range(10)]
+        result = summarize_touch(rows)
+        self.assertAlmostEqual(result["mean_ms"], 650)
+        self.assertEqual(result["time_bases"], ["video presentation timestamps"])
+        rows[0]["display_time_s"] = "0.5"
+        with self.assertRaises(ValueError):
+            summarize_touch(rows)
+        rows[0]["display_time_s"] = ""
+        with self.assertRaises(ValueError):
+            summarize_touch(rows)

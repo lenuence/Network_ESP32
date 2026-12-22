@@ -2,7 +2,8 @@
 
 Design and verification report. Configured network: CN-Team16.
 
-**Draft: required phone latency and filmed touch-delay results are missing.**
+Both required performance metrics are reported below. Touch timing uses visual
+contact estimates with explicitly stated uncertainty.
 
 Members: Omar (lenuence), Eyad (eyadsamer1), Ziad Sousa (zizocantcode).
 Repository: https://github.com/lenuence/Network_ESP32
@@ -122,24 +123,49 @@ See docs/live-tests.md for test scope. A later snapshot had three stations but
 two allowed; the extra phone is intentionally left unregistered. Final demo
 rehearsal must still have the required two registered phones plus laptop.
 
-## Performance evaluation - not measured
+## Performance evaluation
 
-Required status latency: at least ten successful phone GET /api/status readings
-at 1 m and ten at the far end of the room. The included /latency.html page
-collects samples, reports means and exports raw attempts. Record the room-end
-distance, phone and conditions, then compare near/far means and percentage change.
-No such dataset is present; no average or distance comparison is claimed.
+Phone status latency: ten successful samples at 1 metre averaged 105.95 ms;
+ten at the far end of the room averaged 109.05 ms. The far-end mean was
+3.10 ms (2.93%) higher in this run. All 20 visible attempts succeeded. Values
+were transcribed from the operator's photo; the operator confirmed the two
+positions. Exact far distance, phone model and measurement time were not
+supplied. CSV and photo: results/status-latency.csv and status-latency-source.png.
+The page measures fetch through receipt of the response body. These samples
+do not isolate distance as the cause of the small observed difference.
 
-Required touch delay: at least ten filmed touches with wire and phone visible
-together. Calculate (display_frame - touch_frame) * 1000 / fps, report the mean,
-and compare with 500 ms polling plus sampling/network overhead. Record video
-references, frame rate and frame-selection uncertainty (roughly 1-2 frames).
-No such dataset is present; accuracy counts cannot substitute for this metric.
+Filmed touch delay: ten direct GPIO 4 presses were paired with phone counter
+changes from 20 to 30. The operator confirmed direct pin contact; the wire's
+free end was not used. The visible contact-to-display estimates averaged
+528.83 ms (approximately 529 ms), ranging from 348.33 to 918.33 ms. The ten
+estimates, in order, were 918.3, 411.7, 348.3, 380.0, 570.0, 601.7, 443.3,
+570.0, 633.3 and 411.7 ms. All ten visual estimates were below 2 seconds.
 
-The provided calculator validates the two datasets before producing numerical
-summaries. The absence of these measurements is a submission gap, not a zero
-latency result. Results must be inserted into README and this report before
-removing the draft label.
+The mean was 28.83 ms above the configured 500 ms polling interval. Poll phase
+allows individual delays below 500 ms; sampling/debounce, HTTP round trips and
+rendering also contribute. The experiment does not isolate those components.
+The dashboard waits 500 ms after completion, so request time also affects cadence.
+
+Timing used actual presentation timestamps: delay = (display PTS - contact PTS)
+* 1000. The WhatsApp file contains 948 frames over 31.603 seconds, about 30 fps
+on average, with gaps of 19/600 or 38/600 seconds. The selected camera setting
+of 60 fps cannot be used to time this received file. All zero-based selected
+frame indices and timestamps are preserved in results/touch-delay.csv and
+results/touch-video-frames.csv; the source video and hash are included.
+
+A thumb partly hides exact electrical contact. Manual apparent-contact frames
+are visual estimates; shifting a contact selection by roughly three frames
+changes a delay by about 0.1 seconds. This is a sensitivity guide, not a
+calibrated confidence interval. A screen transition also lies between the
+previous and first changed frame, approximately 32-63 ms apart. Arithmetic
+precision is not equivalent to millisecond measurement accuracy. A stationary
+board and visible wire-end contact in the original camera file would improve
+precision and follow the wire-end protocol more closely.
+
+See docs/touch-delay-results.md, the ten four-panel evidence sheets under
+results/touch-evidence, and docs/performance-results.md for reproducible details.
+The calculator supports variable-frame-rate timestamps and has regression tests
+that distinguish them from constant-fps frame arithmetic.
 
 ## Remaining rehearsal and administration
 

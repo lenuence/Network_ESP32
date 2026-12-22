@@ -24,14 +24,14 @@ def main():
             if name.endswith(("/firmware/ap_config.json", "/firmware/allowed_macs.json")):
                 raise RuntimeError("Private configuration unexpectedly tracked; do not distribute archive")
         assert "Network_ESP32/README.md" in bundle.namelist()
-        assert "Network_ESP32/docs/design-report-DRAFT.pdf" in bundle.namelist()
+        assert "Network_ESP32/docs/design-report.pdf" in bundle.namelist()
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
     (output / "SHA256SUMS.txt").write_text(digest + "  " + archive.name + "\n")
     (output / "PACKAGE-INFO.txt").write_text(
         "Repository: https://github.com/lenuence/Network_ESP32\nCommit: " + commit +
-        "\nRead docs/submission-status.md. Required performance results remain missing.\n"
-        "The report is intentionally labelled draft. Credentials/registrations are local only.\n")
+        "\nRead docs/submission-status.md for remaining rehearsal and CMS checks.\n"
+        "Performance results include visual contact estimates with stated uncertainty. Credentials/registrations are local only.\n")
     print(archive)
     print("Archive verified; source commit " + commit)
 

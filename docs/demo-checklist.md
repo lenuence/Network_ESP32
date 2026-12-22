@@ -21,8 +21,8 @@ observations for the remaining checks; do not infer results from code review.
 - [ ] Power-cycle: automatic startup, untouched calibration and count reset.
 - [ ] Reconnect devices with fixed MAC settings; registration still works.
 - [ ] Logs include ALLOW/DENY, IP, MAC, path and status.
-- [ ] Save 10 near + 10 far phone latency samples and means/comparison.
-- [ ] Save 10 filmed phone touch delays and mean/polling comparison.
+- [x] 10 near + 10 far phone latency samples and means/comparison recorded.
+- [x] 10 filmed direct-pin visual touch estimates and mean/polling comparison recorded; uncertainty documented.
 
 ## Laptop API checks
 
@@ -51,7 +51,7 @@ Verify a different client's dashboard still responds afterwards.
 
 - [ ] Team form submitted; complete names/team number confirmed.
 - [ ] TA appointment booked via CMS; all three attend.
-- [ ] README and final PDF contain measured results and comparisons.
+- [x] README and PDF contain both metrics, comparisons and measurement limitations.
 - [ ] TA has repository URL; final code on `main`.
 - [ ] Board, USB cable, wire, two phones and curl laptop ready beforehand.
 - [ ] All three can explain the full request flow and their own implementation.

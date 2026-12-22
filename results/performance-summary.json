@@ -1,0 +1,35 @@
+{
+  "latency": {
+    "near_samples": 10,
+    "far_samples": 10,
+    "near_mean_ms": 105.95,
+    "far_mean_ms": 109.05,
+    "far_minus_near_ms": 3.0999999999999943,
+    "far_minus_near_percent": 2.9259084473808348,
+    "failed_attempts": 0
+  },
+  "touch_delay": {
+    "samples": 10,
+    "mean_ms": 528.8333334999995,
+    "minimum_ms": 348.33333299999936,
+    "maximum_ms": 918.3333339999999,
+    "polling_interval_ms": 500,
+    "mean_minus_polling_interval_ms": 28.833333499999526,
+    "sample_delay_ms": [
+      918.3333339999999,
+      411.6666670000004,
+      348.33333299999936,
+      380.0000000000008,
+      569.9999999999985,
+      601.666667,
+      443.3333329999982,
+      570.0000000000002,
+      633.3333339999996,
+      411.66666699999865
+    ],
+    "time_bases": [
+      "video presentation timestamps"
+    ]
+  },
+  "note": "Input provenance/setup must be confirmed by the operator; calculator cannot verify it."
+}

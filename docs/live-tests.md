@@ -43,10 +43,15 @@ registered phones and the laptop present together.
 - Rehearse two registered phones and the laptop together; leave the extra phone denied.
 - Demonstrate 403 and registration on an actual unregistered phone (TA rehearsal).
 - Unresolved-identity denial has host coverage, not a separate live identity test.
-- Ten near + ten far phone latency measurements, averages and comparison.
-- Ten filmed wire-to-phone delays, average and polling comparison.
 - Physical power-cycle/reconnection rehearsal, final PDF/results and CMS checks.
 
 Re-run laptop checks while connected to CN-Team16 with:
 `python tools/live_api_check.py`. It briefly changes the LED and restores the
 original logical state. It does not change registrations or switch Wi-Fi.
+
+## Performance measurements added
+
+Ten near and ten room-end phone replies averaged 105.95 and 109.05 ms.
+Ten filmed direct-GPIO-4 visual contact estimates averaged about 529 ms
+(range 348-918 ms). Contact partly obscured; actual video timestamps used.
+See docs/latency-results.md and docs/touch-delay-results.md for sources/methods.
